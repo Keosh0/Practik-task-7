@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import TaskInput from './components/TaskInput';
+import TaskList from './components/TaskList';
 import './App.css';
 
 function App() {
@@ -11,7 +13,10 @@ function App() {
       setError('Задача не может быть пустой');
       return;
     }
-    const newTask = { id: Date.now(), text: inputValue.trim() };
+    const newTask = {
+      id: Date.now(),
+      text: inputValue.trim(),
+    };
     setTasks([...tasks, newTask]);
     setInputValue('');
     setError('');
@@ -29,32 +34,13 @@ function App() {
   return (
     <div className="app">
       <h1>Список дел</h1>
-
-      <div className="task-input">
-        <input
-          type="text"
-          placeholder="Введите задачу..."
-          value={inputValue}
-          onChange={(e) => handleInputChange(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
-        />
-        <button onClick={handleAdd}>Добавить</button>
-      </div>
-
+      <TaskInput
+        value={inputValue}
+        onChange={handleInputChange}
+        onAdd={handleAdd}
+      />
       {error && <p className="error">{error}</p>}
-
-      {tasks.length === 0 ? (
-        <p className="empty-list">Список задач пуст. Добавьте первую задачу!</p>
-      ) : (
-        <ul className="task-list">
-          {tasks.map((task) => (
-            <li key={task.id} className="task-item">
-              <span>{task.text}</span>
-              <button onClick={() => handleDelete(task.id)}>Удалить</button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <TaskList tasks={tasks} onDelete={handleDelete} />
     </div>
   );
 }
